@@ -53,12 +53,22 @@ Digital_Twin/           — Python training environment
 | 128×64 OLED (SH1106) | Display |
 | Rotary encoder | Manual player input (overridden by AI) |
 
-**Wiring:**
+**STM32 ↔ Arduino UART:**
 ```
 STM32 PA9  (TX) → Arduino Pin 0 (RX)
 STM32 PA10 (RX) → Arduino Pin 1 (TX)
 GND             → GND  (required)
 ```
+
+**OLED (SH1106 128×64) ↔ Arduino I2C:**
+```
+OLED SDA → Arduino A4
+OLED SCL → Arduino A5
+OLED VCC → 5V
+OLED GND → GND
+```
+
+Note: Disconnect STM32 TX/RX from Arduino pins 0/1 before flashing Arduino firmware, as they share the USB programmer.
 
 ---
 
